@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andrés Castro - Héroe Nacional de Nicaragua</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a4d2e;
+            --secondary: #d4af37;
+            --accent: #8b0000;
+            --light: #f5f5dc;
+            --dark: #0f2818;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #0f2818 0%, #1a4d2e 100%);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* HOME BUTTON */
+        .home-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10001;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .home-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .home-btn.visible {
+            display: flex;
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, var(--secondary), #b8941f);
+            color: var(--dark);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        .back-btn.visible {
+            display: flex;
+        }
+
+        /* MAIN MENU */
+        .main-menu {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://kimi-web-img.moonshot.cn/img/www.yoyita.com/10c230b625bcdc0f3ffbece540e2e9f5c15b12f1.jpg');
+            background-size: cover;
+            background-position: center;
+            animation: fadeIn 0.8s;
+        }
+
+        .main-title {
+            font-size: 4rem;
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+        }
+
+        .main-subtitle {
+            font-size: 1.5rem;
+            color: var(--light);
+            margin-bottom: 3rem;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .menu-item {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            background: rgba(212,175,55,0.2);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .menu-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .menu-title {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* CONTENT SECTIONS */
+        .content-section {
+            display: none;
+            min-height: 100vh;
+            padding: 80px 2rem 2rem;
+            animation: fadeIn 0.5s;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--secondary);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--secondary);
+            margin: 1rem auto;
+        }
+
+        /* BIOGRAPHY */
+        .bio-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .bio-card {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--secondary);
+            position: sticky;
+            top: 100px;
+        }
+
+        .bio-card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 3px solid var(--secondary);
+        }
+
+        .bio-data {
+            list-style: none;
+        }
+
+        .bio-data li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(212,175,55,0.2);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+
+        .bio-data strong {
+            color: var(--secondary);
+        }
+
+        .bio-text {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .bio-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(212,175,55,0.3) 0%, transparent 100%);
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+            width: 50%;
+            padding: 0 2rem;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-content {
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--secondary);
+        }
+
+        .timeline-date {
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border-radius: 50%;
+            top: 1.5rem;
+            border: 4px solid var(--dark);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot { right: -10px; }
+        .timeline-item:nth-child(even) .timeline-dot { left: -10px; }
+
+        /* GALLERY */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 2px solid var(--secondary);
+            cursor: pointer;
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* GAMES MENU */
+        .games-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212,175,55,0.3);
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .game-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .accessibility-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0,255,0,0.1);
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        /* GAME SCREENS */
+        .game-screen {
+            display: none;
+            min-height: 100vh;
+            padding: 80px 20px 20px;
+            animation: fadeIn 0.5s;
+        }
+
+        .game-screen.active {
+            display: block;
+        }
+
+        .game-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.5);
+            border: 3px solid var(--secondary);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .game-header {
+            background: linear-gradient(90deg, var(--primary), var(--dark));
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--secondary);
+            text-align: center;
+        }
+
+        .game-header h3 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .game-body {
+            padding: 2rem;
+        }
+
+        .game-instructions {
+            background: rgba(212,175,55,0.1);
+            border-left: 4px solid var(--secondary);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* MEMORY GAME */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.3s;
+        }
+
+        .memory-card.flipped, .memory-card.matched {
+            background: rgba(212,175,55,0.2);
+        }
+
+        .memory-card.matched {
+            border-color: #00ff00;
+            animation: pulse 0.5s;
+        }
+
+        .memory-card-content {
+            display: none;
+        }
+
+        .memory-card.flipped .memory-card-content,
+        .memory-card.matched .memory-card-content {
+            display: block;
+        }
+
+        /* STONE GAME */
+        .stone-area {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 50%, #228B22 50%, #1a4d2e 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--secondary);
+            cursor: crosshair;
+        }
+
+        .target {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ff4444 0%, #8b0000 100%);
+            border-radius: 50%;
+            border: 3px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: crosshair;
+        }
+
+        .target.hit {
+            animation: explode 0.5s forwards;
+        }
+
+        @keyframes explode {
+            to { transform: scale(0); opacity: 0; }
+        }
+
+        .stone {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle at 30% 30%, #d4d4d4, #666);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* SEQUENCE GAME */
+        .sequence-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 400px;
+            margin: 2rem auto;
+        }
+
+        .seq-btn {
+            aspect-ratio: 1;
+            background: rgba(255,255,255,0.1);
+            border: 3px solid var(--secondary);
+            border-radius: 15px;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .seq-btn.active {
+            background: rgba(0,255,0,0.3);
+            border-color: #00ff00;
+            transform: scale(1.1);
+        }
+
+        .seq-btn.wrong {
+            background: rgba(255,0,0,0.3);
+            border-color: #ff4444;
+        }
+
+        /* QUIZ GAME */
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            margin: 0 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            transition: width 0.3s;
+        }
+
+        .question-card {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option-btn {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(212,175,55,0.3);
+            color: var(--light);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .option-btn:hover:not(.selected):not(.correct):not(.wrong) {
+            background: rgba(212,175,55,0.2);
+            border-color: var(--secondary);
+            transform: translateX(10px);
+        }
+
+        .option-btn.correct {
+            background: rgba(0,255,0,0.3);
+            border-color: #00ff00;
+        }
+
+        .option-btn.wrong {
+            background: rgba(255,0,0,0.3);
+            border-color: #ff4444;
+        }
+
+        .option-letter {
+            background: var(--secondary);
+            color: var(--dark);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .quiz-feedback {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.correct {
+            background: rgba(0,255,0,0.2);
+            color: #00ff00;
+            border: 2px solid #00ff00;
+        }
+
+        .quiz-feedback.wrong {
+            background: rgba(255,0,0,0.2);
+            color: #ff4444;
+            border: 2px solid #ff4444;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid var(--secondary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem auto;
+            background: rgba(212,175,55,0.1);
+        }
+
+        .score-number {
+            font-size: 4rem;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* COLORING GAME */
+        .coloring-container {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .coloring-sidebar {
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid var(--secondary);
+        }
+
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .color-btn {
+            width: 100%;
+            aspect-ratio: 1;
+            border: 3px solid white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .color-btn.active {
+            border-color: var(--secondary);
+            box-shadow: 0 0 15px var(--secondary);
+        }
+
+        .brush-size {
+            margin-bottom: 2rem;
+        }
+
+        .brush-size label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .brush-size input[type="range"] {
+            width: 100%;
+            accent-color: var(--secondary);
+        }
+
+        .coloring-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .canvas-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--secondary);
+        }
+
+        #coloring-canvas {
+            display: block;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .drawing-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .drawing-btn {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid var(--secondary);
+            color: var(--light);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .drawing-btn:hover, .drawing-btn.active {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        /* LEGACY */
+        .legacy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .legacy-card {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid var(--secondary);
+        }
+
+        .legacy-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* UTILITIES */
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--secondary);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), #b8941f);
+            color: var(--dark);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212,175,55,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .main-title { font-size: 2.5rem; }
+            .bio-container { grid-template-columns: 1fr; }
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; left: 0 !important; padding-left: 50px; text-align: left !important; }
+            .timeline-dot { left: 10px !important; }
+            .memory-grid { grid-template-columns: repeat(3, 1fr); }
+            .coloring-container { grid-template-columns: 1fr; }
+            .coloring-sidebar { order: 2; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HOME BUTTON -->
+    <button class="home-btn" id="homeBtn" onclick="goHome()" title="Volver al Menú Principal">
+        🏠
+    </button>
+
+    <!-- BACK BUTTON -->
+    <button class="back-btn" id="backBtn" onclick="goBack()">
+        ← Volver atrás
+    </button>
+
+    <!-- MAIN MENU -->
+    <div class="main-menu" id="mainMenu">
+        <h1 class="main-title">🎖️ ANDRÉS CASTRO</h1>
+        <p class="main-subtitle">"La pedrada que defendió la patria"</p>
+        
+        <div class="menu-grid">
+            <div class="menu-item" onclick="showSection('biografia')">
+                <span class="menu-icon">📖</span>
+                <div class="menu-title">Biografía</div>
+                <div class="menu-desc">Conoce la vida del héroe nacional</div>
+            </div>
+
+            <div class="menu-item" onclick="showSection('batalla')">
+                <span class="menu-icon">⚔️</span>
+                <div class="menu-title">La Batalla</div>
+                <div class="menu-desc">Línea de tiempo histórica</div>
+            </div>
+
+            <div class="menu-item" onclick="showSection('galeria')">
+                <span class="menu-icon">🖼️</span>
+                <div class="menu-title">Galería</div>
+                <div class="menu-desc">Imágenes históricas</div>
+            </div>
+
+            <div class="menu-item" onclick="showSection('juegos')">
+                <span class="menu-icon">🎮</span>
+                <div class="menu-title">Juegos</div>
+                <div class="menu-desc">5 juegos educativos accesibles</div>
+            </div>
+
+            <div class="menu-item" onclick="showSection('legado')">
+                <span class="menu-icon">🏛️</span>
+                <div class="menu-title">Legado</div>
+                <div class="menu-desc">Honores y reconocimientos</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: BIOGRAPHY -->
+    <div class="content-section" id="section-biografia">
+        <h2>?? Biografía del Héroe</h2>
+        <div class="bio-container">
+            <div class="bio-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.unanleon.edu.ni/09850d82778999feda937ee17228e7934e587891.jpg" alt="Andrés Castro">
+                <ul class="bio-data">
+                    <li><strong>Nombre:</strong> Andrés Castro Estrada</li>
+                    <li><strong>Nacimiento:</strong> 1831, Managua</li>
+                    <li><strong>Fallecimiento:</strong> 1876</li>
+                    <li><strong>Padres:</strong> Regino y Javiera</li>
+                    <li><strong>Cónyuge:</strong> Gertrudis Pérez</li>
+                    <li><strong>Grado:</strong> Sargento Primero</li>
+                    <li><strong>Héroe Nacional:</strong> 1982</li>
+                </ul>
+            </div>
+            <div class="bio-text">
+                <p><span class="highlight">Andrés Castro Estrada</span> nació en 1831 en la Villa de Managua, hijo de padres campesinos. Desde joven cultivó la tierra con dedicación, pero también desarrolló un profundo amor por la música.</p>
+                
+                <p>A los <span class="highlight">23 años</span> se enroló en el ejército legitimista del General Fruto Chamorro. En octubre de 1855, tras destacarse en la batalla de Tipitapa, fue ascendido al grado de <span class="highlight">Sargento</span>.</p>
+
+                <p>El <span class="highlight">14 de septiembre de 1856</span> durante la Batalla de San Jacinto, sin municiones, tomó una <span class="highlight">piedra del suelo</span> y derribó a un filibustero con ella, cambiando el curso de la batalla.</p>
+
+                <p>Fue asesinado en 1876, convirtiéndose en el <span class="highlight">símbolo máximo del valor nicaragüense</span>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: BATTLE TIMELINE -->
+    <div class="content-section" id="section-batalla">
+        <h2>⚔️ Línea de Tiempo</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">1831</div>
+                    <h3>Nacimiento</h3>
+                    <p>Nace en Managua, hijo de campesinos.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">1854</div>
+                    <h3>Ingreso al Ejército</h3>
+                    <p>Se une al ejército legitimista.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">14 Sept 1856</div>
+                    <h3>La Pedrada Heroica</h3>
+                    <p>Derriba a un filibustero con una piedra en San Jacinto.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">1876</div>
+                    <h3>Muerte</h3>
+                    <p>Asesinado traicioneramente.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">1982</div>
+                    <h3>Héroe Nacional</h3>
+                    <p>Declarado oficialmente Héroe Nacional.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: GALLERY -->
+    <div class="content-section" id="section-galeria">
+        <h2>🖼️ Galería Histórica</h2>
+        <div class="gallery">
+            <div class="gallery-item" onclick="openImage(this)">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.yoyita.com/10c230b625bcdc0f3ffbece540e2e9f5c15b12f1.jpg" alt="Batalla">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); padding: 2rem 1rem 1rem; color: var(--secondary); font-weight: bold;">La Batalla de San Jacinto</div>
+            </div>
+            <div class="gallery-item" onclick="openImage(this)">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.unanleon.edu.ni/09850d82778999feda937ee17228e7934e587891.jpg" alt="Monumento">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); padding: 2rem 1rem 1rem; color: var(--secondary); font-weight: bold;">Monumento en San Jacinto</div>
+            </div>
+            <div class="gallery-item" onclick="openImage(this)">
+                <img src="https://kimi-web-img.moonshot.cn/img/canal2tv.com/a848727997ed10209db8498335be38679380c8ce.jpg" alt="Hacienda">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); padding: 2rem 1rem 1rem; color: var(--secondary); font-weight: bold;">Hacienda San Jacinto</div>
+            </div>
+            <div class="gallery-item" onclick="openImage(this)">
+                <img src="https://kimi-web-img.moonshot.cn/img/c8.alamy.com/705cc1b17ca0eabb4550a5bcb47afd8d7a5d6863.jpg" alt="Arte">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); padding: 2rem 1rem 1rem; color: var(--secondary); font-weight: bold;">Arte Popular</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: GAMES MENU -->
+    <div class="content-section" id="section-juegos">
+        <h2>🎮 Juegos Educativos</h2>
+        <p style="text-align: center; margin-bottom: 2rem;">Todos los juegos son 100% visuales - Sin audio requerido</p>
+        
+        <div class="games-menu">
+            <div class="game-card" onclick="startGame('memory')">
+                <div class="game-icon">🧩</div>
+                <div class="game-title">Memoria de Héroes</div>
+                <p>Empareja las cartas históricas</p>
+                <div class="accessibility-badge">✓ Visual</div>
+            </div>
+
+            <div class="game-card" onclick="startGame('stone')">
+                <div class="game-icon">🎯</div>
+                <div class="game-title">La Pedrada</div>
+                <p>Defiende la Hacienda San Jacinto</p>
+                <div class="accessibility-badge">✓ Visual</div>
+            </div>
+
+            <div class="game-card" onclick="startGame('sequence')">
+                <div class="game-icon">⚔️</div>
+                <div class="game-title">Estrategia de Batalla</div>
+                <p>Memoriza la secuencia defensiva</p>
+                <div class="accessibility-badge">✓ Visual</div>
+            </div>
+
+            <div class="game-card" onclick="startGame('quiz')">
+                <div class="game-icon">❓</div>
+                <div class="game-title">Conocimiento Histórico</div>
+                <p>Preguntas de selección múltiple</p>
+                <div class="accessibility-badge">✓ Visual</div>
+            </div>
+
+            <div class="game-card" onclick="startGame('coloring')" style="grid-column: 1 / -1; max-width: 300px; margin: 0 auto;">
+                <div class="game-icon">🎨</div>
+                <div class="game-title">Arte y Colorear</div>
+                <p>Colorea escenas históricas de la batalla</p>
+                <div class="accessibility-badge">✓ Visual</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: LEGACY -->
+    <div class="content-section" id="section-legado">
+        <h2>🏛️ Legado y Honores</h2>
+        <div class="legacy-grid">
+            <div class="legacy-card">
+                <div class="legacy-icon">🎖️</div>
+                <h3 style="color: var(--secondary);">Medalla Andrés Castro</h3>
+                <p>Otorgada a maestros y alumnos destacados.</p>
+            </div>
+            <div class="legacy-card">
+                <div class="legacy-icon">🏛️</div>
+                <h3 style="color: var(--secondary);">Escuela de Sargentos</h3>
+                <p>ENSAC lleva su nombre.</p>
+            </div>
+            <div class="legacy-card">
+                <div class="legacy-icon">💵</div>
+                <h3 style="color: var(--secondary);">Billetes</h3>
+                <p>Apareció en billetes de 10 córdobas.</p>
+            </div>
+            <div class="legacy-card">
+                <div class="legacy-icon">📜</div>
+                <h3 style="color: var(--secondary);">Constitución</h3>
+                <p>En el Preámbulo de la Constitución.</p>
+            </div>
+            <div class="legacy-card">
+                <div class="legacy-icon">🏘️</div>
+                <h3 style="color: var(--secondary);">Barrio Castro</h3>
+                <p>Distrito III de Managua.</p>
+            </div>
+            <div class="legacy-card">
+                <div class="legacy-icon">🎨</div>
+                <h3 style="color: var(--secondary);">Arte y Cultura</h3>
+                <p>Inmortalizado en pinturas y poemas.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME 1: MEMORY -->
+    <div class="game-screen" id="game-memory">
+        <div class="game-container">
+            <div class="game-header">
+                <h3>🧩 Memoria de Héroes</h3>
+            </div>
+            <div class="game-body">
+                <div class="game-instructions">
+                    <strong>INSTRUCCIONES:</strong> Haz clic en las cartas para voltearlas. Encuentra los pares iguales.
+                </div>
+                <div class="game-stats">
+                    <div class="stat-box">
+                        <div style="color: var(--secondary); font-size: 0.9rem;">Movimientos</div>
+                        <div id="mem-moves" style="font-size: 1.5rem; font-weight: bold;">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div style="color: var(--secondary); font-size: 0.9rem;">Pares</div>
+                        <div id="mem-pairs" style="font-size: 1.5rem; font-weight: bold;">0/8</div>
+                    </div>
+                    <div class="stat-box">
+                        <div style="color: var(--secondary); font-size: 0.9rem;">Tiempo</div>
+                        <div id="mem-time" style="font-size: 1.5rem; font-weight: bold;">0:00</div>
+                    </div>
+                </div>
+                <div class="memory-grid" id="memory-grid"></div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn-primary" onclick="initMemory()">🔄 Nuevo Juego</button>
+                </div>
+                <div id="mem-msg" style="text-align: center; margin-top: 1rem; min-height: 30px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME 2: STONE THROWING -->
+    <div class="game-screen" id="game-stone">
+        <div class="game-container">
+            <div class="game-header">
+                <h3>🎯 La Pedrada de Castro</h3>
+            </div>
+            <div class="game-body">
+                <div class="game-instructions">
+                    <strong>INSTRUCCIONES:</strong> Haz clic en los objetivos rojos (👤) para lanzar piedras. ¡Defiende la Hacienda!
+                </div>
+                <div class="game-stats">
+                    <div class="stat-box">
+                        <div style="color: var(--secondary); font-size: 0.9rem;">Puntos</div>
+                        <div id="stone-score" style="font-size: 1.5rem; font-weight: bold;">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div style="color: var(--secondary); font-size: 0.9rem;">Derrotados</div>
+                        <div id="stone-hits" style="font-size: 1.5rem; font-weight: bold;">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div style="color: var(--secondary); font-size: 0.9rem;">Vidas</div>
+                        <div id="stone-lives" style="font-size: 1.5rem;">❤️❤️❤️</div>
+                    </div>
+                </div>
+                <div class="stone-area" id="stone-area" onclick="throwStone(event)">
+                    <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-size: 4rem;">🏛️</div>
+                </div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <button class="btn-primary" onclick="startStone()" style="margin-right: 1rem;">▶️ Iniciar</button>
+                    <button class="btn-primary" onclick="stopStone()" style="background: var(--accent);">⏹️ Detener</button>
+                </div>
+                <div id="stone-msg" style="text-align: center; margin-top: 1rem; min-height: 30px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME 3: SEQUENCE -->
+    <div class="game-screen" id="game-sequence">
+        <div class="game-container">
+            <div class="game-header">
+                <h3>⚔️ Estrategia de Batalla</h3>
+            </div>
+            <div class="game-body">
+                <div class="game-instructions">
+                    <strong>INSTRUCCIONES:</strong> Memoriza la secuencia de posiciones que se iluminan, luego repítela.
+                </div>
+                <div style="text-align: center; margin-bottom: 1rem;">
+                    <button class="btn-primary" onclick="setDiff('easy')" id="btn-easy" style="margin: 0 0.5rem; padding: 0.5rem 1rem;">Fácil</button>
+                    <button class="btn-primary" onclick="setDiff('medium')" id="btn-medium" style="margin: 0 0.5rem; padding: 0.5rem 1rem; opacity: 0.5;">Medio</button>
+                    <button class="btn-primary" onclick="setDiff('hard')" id="btn-hard" style="margin: 0 0.5rem; padding: 0.5rem 1rem; opacity: 0.5;">Difícil</button>
+                </div>
+                <div class="game-stats">
+                    <div class="stat-box">
+                        <div style="color: var(--secondary); font-size: 0.9rem;">Nivel</div>
+                        <div id="seq-level" style="font-size: 1.5rem; font-weight: bold;">1</div>
+                    </div>
+                    <div class="stat-box">
+                        <div style="color: var(--secondary); font-size: 0.9rem;">Récord</div>
+                        <div id="seq-record" style="font-size: 1.5rem; font-weight: bold;">0</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin: 2rem 0; font-size: 2rem;" id="seq-display">🎖️</div>
+                <div class="sequence-grid" id="seq-grid">
+                    <button class="seq-btn" data-i="0" onclick="seqClick(0)">⚔️</button>
+                    <button class="seq-btn" data-i="1" onclick="seqClick(1)">🛡️</button>
+                    <button class="seq-btn" data-i="2" onclick="seqClick(2)">🏹</button>
+                    <button class="seq-btn" data-i="3" onclick="seqClick(3)">🐎</button>
+                    <button class="seq-btn" data-i="4" onclick="seqClick(4)">🔥</button>
+                    <button class="seq-btn" data-i="5" onclick="seqClick(5)">⚡</button>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn-primary" onclick="startSequence()">⚔️ Iniciar Batalla</button>
+                </div>
+                <div id="seq-msg" style="text-align: center; margin-top: 1rem; min-height: 30px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME 4: QUIZ -->
+    <div class="game-screen" id="game-quiz">
+        <div class="game-container">
+            <div class="game-header">
+                <h3>❓ Conocimiento Histórico</h3>
+            </div>
+            <div class="game-body">
+                <div class="game-instructions">
+                    <strong>INSTRUCCIONES:</strong> Selecciona la respuesta correcta para cada pregunta sobre Andrés Castro.
+                </div>
+                <div class="quiz-container" id="quiz-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME 5: COLORING -->
+    <div class="game-screen" id="game-coloring">
+        <div class="game-container" style="max-width: 1000px;">
+            <div class="game-header">
+                <h3>🎨 Arte y Colorear</h3>
+            </div>
+            <div class="game-body">
+                <div class="game-instructions">
+                    <strong>INSTRUCCIONES:</strong> Selecciona un color y haz clic en las áreas del dibujo para colorearlas. ¡Crea tu propia obra de arte histórica!
+                </div>
+                
+                <div class="drawing-selector">
+                    <button class="drawing-btn active" onclick="loadDrawing('castro')">Andrés Castro</button>
+                    <button class="drawing-btn" onclick="loadDrawing('battle')">La Batalla</button>
+                    <button class="drawing-btn" onclick="loadDrawing('hacienda')">Hacienda San Jacinto</button>
+                    <button class="drawing-btn" onclick="loadDrawing('flag')">Bandera de Nicaragua</button>
+                </div>
+
+                <div class="coloring-container">
+                    <div class="coloring-sidebar">
+                        <h4 style="color: var(--secondary); margin-bottom: 1rem; text-align: center;">🎨 Paleta de Colores</h4>
+                        
+                        <div class="color-palette" id="colorPalette">
+                            <button class="color-btn active" style="background: #000000;" onclick="selectColor('#000000')" title="Negro"></button>
+                            <button class="color-btn" style="background: #8B4513;" onclick="selectColor('#8B4513')" title="Café"></button>
+                            <button class="color-btn" style="background: #228B22;" onclick="selectColor('#228B22')" title="Verde"></button>
+                            <button class="color-btn" style="background: #1E90FF;" onclick="selectColor('#1E90FF')" title="Azul"></button>
+                            <button class="color-btn" style="background: #DC143C;" onclick="selectColor('#DC143C')" title="Rojo"></button>
+                            <button class="color-btn" style="background: #FFD700;" onclick="selectColor('#FFD700')" title="Amarillo/Dorado"></button>
+                            <button class="color-btn" style="background: #FFA500;" onclick="selectColor('#FFA500')" title="Naranja"></button>
+                            <button class="color-btn" style="background: #808080;" onclick="selectColor('#808080')" title="Gris"></button>
+                            <button class="color-btn" style="background: #FFFFFF;" onclick="selectColor('#FFFFFF')" title="Blanco"></button>
+                            <button class="color-btn" style="background: #F5F5DC;" onclick="selectColor('#F5F5DC')" title="Beige"></button>
+                            <button class="color-btn" style="background: #4B0082;" onclick="selectColor('#4B0082')" title="Índigo"></button>
+                            <button class="color-btn" style="background: #FF69B4;" onclick="selectColor('#FF69B4')" title="Rosa"></button>
+                        </div>
+
+                        <div class="brush-size">
+                            <label>Tamaño del pincel</label>
+                            <input type="range" id="brushSize" min="5" max="50" value="20" oninput="updateBrushSize(this.value)">
+                            <div style="text-align: center; margin-top: 0.5rem; color: var(--secondary);" id="brushSizeDisplay">20px</div>
+                        </div>
+
+                        <div class="coloring-actions">
+                            <button class="btn-primary" onclick="clearCanvas()" style="width: 100%; margin-bottom: 0.5rem;">🗑️ Limpiar</button>
+                            <button class="btn-primary" onclick="downloadDrawing()" style="width: 100%; background: #4CAF50;">💾 Guardar Imagen</button>
+                        </div>
+
+                        <div style="margin-top: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 10px; font-size: 0.9rem;">
+                            <strong style="color: var(--secondary);">💡 Consejo:</strong><br>
+                            Haz clic en las áreas para rellenarlas de color. Usa el deslizador para cambiar el tamaño del pincel.
+                        </div>
+                    </div>
+
+                    <div class="canvas-container">
+                        <canvas id="coloring-canvas" width="600" height="500"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGE MODAL -->
+    <div style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 20000; justify-content: center; align-items: center;" id="imgModal" onclick="closeImage()">
+        <img id="modalImg" style="max-width: 90%; max-height: 90%; border: 3px solid var(--secondary); border-radius: 10px;" src="" alt="">
+    </div>
+
+    <script>
+        // ==========================================
+        // NAVEGACIÓN PRINCIPAL - CORREGIDA
+        // ==========================================
+        
+        let currentView = 'menu';
+        let viewHistory = [];
+
+        function updateNavButtons() {
+            const homeBtn = document.getElementById('homeBtn');
+            const backBtn = document.getElementById('backBtn');
+            
+            if (currentView === 'menu') {
+                homeBtn.classList.remove('visible');
+                backBtn.classList.remove('visible');
+            } else {
+                homeBtn.classList.add('visible');
+                backBtn.classList.add('visible');
+            }
+        }
+
+        // FUNCIÓN CORREGIDA - Muestra secciones de contenido
+        function showSection(sectionName) {
+            console.log('Mostrando sección:', sectionName); // Debug
+            
+            viewHistory.push(currentView);
+            currentView = sectionName;
+            
+            // Ocultar todo
+            document.getElementById('mainMenu').style.display = 'none';
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.game-screen').forEach(s => s.classList.remove('active'));
+            
+            // Mostrar la sección solicitada
+            const targetSection = document.getElementById('section-' + sectionName);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                console.log('Sección encontrada y activada:', 'section-' + sectionName);
+            } else {
+                console.error('Sección no encontrada:', 'section-' + sectionName);
+            }
+            
+            updateNavButtons();
+            window.scrollTo(0, 0);
+        }
+
+        // FUNCIÓN CORREGIDA - Inicia juegos
+        function startGame(gameName) {
+            console.log('Iniciando juego:', gameName); // Debug
+            
+            viewHistory.push(currentView);
+            currentView = 'game-' + gameName;
+            
+            // Ocultar todo
+            document.getElementById('mainMenu').style.display = 'none';
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.game-screen').forEach(s => s.classList.remove('active'));
+            
+            // Mostrar el juego solicitado
+            const targetGame = document.getElementById('game-' + gameName);
+            if (targetGame) {
+                targetGame.classList.add('active');
+                console.log('Juego encontrado y activado:', 'game-' + gameName);
+            } else {
+                console.error('Juego no encontrado:', 'game-' + gameName);
+            }
+            
+            updateNavButtons();
+            window.scrollTo(0, 0);
+            
+            // Inicializar juego específico
+            if (gameName === 'memory') initMemory();
+            if (gameName === 'quiz') initQuiz();
+            if (gameName === 'sequence') resetSequence();
+            if (gameName === 'stone') stopStone();
+            if (gameName === 'coloring') initColoring();
+        }
+
+        function goBack() {
+            if (viewHistory.length > 0) {
+                const previous = viewHistory.pop();
+                
+                if (previous === 'menu') {
+                    goHome();
+                } else if (previous.startsWith('game-')) {
+                    // Volver al menú de juegos desde un juego
+                    showSection('juegos');
+                } else {
+                    showSection(previous);
+                }
+            } else {
+                goHome();
+            }
+        }
+
+        function goHome() {
+            viewHistory = [];
+            currentView = 'menu';
+            
+            document.getElementById('mainMenu').style.display = 'flex';
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.game-screen').forEach(s => s.classList.remove('active'));
+            
+            updateNavButtons();
+            window.scrollTo(0, 0);
+            
+            // Detener juegos activos
+            stopStone();
+        }
+
+        // ==========================================
+        // GALERÍA
+        // ==========================================
+        
+        function openImage(el) {
+            const img = el.querySelector('img');
+            document.getElementById('modalImg').src = img.src;
+            document.getElementById('imgModal').style.display = 'flex';
+        }
+
+        function closeImage() {
+            document.getElementById('imgModal').style.display = 'none';
+        }
+
+        // ==========================================
+        // JUEGO 1: MEMORIA
+        // ==========================================
+        
+        const memIcons = ['🎖️', '🇳🇮', '⚔️', '🏛️', '🪨', '🎯', '🇺🇸', '❌'];
+        let memCards = [], memFlipped = [], memMatched = 0, memMoves = 0, memTime = 0, memTimer = null, canFlip = true;
+
+        function initMemory() {
+            const grid = document.getElementById('memory-grid');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            memCards = [...memIcons, ...memIcons].sort(() => Math.random() - 0.5);
+            memFlipped = [];
+            memMatched = 0;
+            memMoves = 0;
+            memTime = 0;
+            canFlip = true;
+            
+            updateMemStats();
+            document.getElementById('mem-msg').textContent = 'Haz clic en una carta para comenzar';
+            
+            if (memTimer) clearInterval(memTimer);
+            memTimer = setInterval(() => { memTime++; updateMemStats(); }, 1000);
+            
+            memCards.forEach((icon, i) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.innerHTML = `<div class="memory-card-content">${icon}</div>`;
+                card.onclick = () => flipMem(card, icon, i);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipMem(card, icon, idx) {
+            if (!canFlip || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+            
+            card.classList.add('flipped');
+            memFlipped.push({card, icon, idx});
+            
+            if (memFlipped.length === 2) {
+                memMoves++;
+                updateMemStats();
+                canFlip = false;
+                checkMemMatch();
+            }
+        }
+
+        function checkMemMatch() {
+            const [c1, c2] = memFlipped;
+            if (c1.icon === c2.icon) {
+                setTimeout(() => {
+                    c1.card.classList.add('matched');
+                    c2.card.classList.add('matched');
+                    memMatched++;
+                    updateMemStats();
+                    memFlipped = [];
+                    canFlip = true;
+                    if (memMatched === 8) {
+                        clearInterval(memTimer);
+                        document.getElementById('mem-msg').innerHTML = `🎉 ¡GANASTE! en ${memMoves} movimientos`;
+                    }
+                }, 500);
+            } else {
+                setTimeout(() => {
+                    c1.card.classList.remove('flipped');
+                    c2.card.classList.remove('flipped');
+                    memFlipped = [];
+                    canFlip = true;
+                }, 1000);
+            }
+        }
+
+        function updateMemStats() {
+            document.getElementById('mem-moves').textContent = memMoves;
+            document.getElementById('mem-pairs').textContent = `${memMatched}/8`;
+            document.getElementById('mem-time').textContent = `${Math.floor(memTime/60)}:${(memTime%60).toString().padStart(2,'0')}`;
+        }
+
+        // ==========================================
+        // JUEGO 2: PIEDRA
+        // ==========================================
+        
+        let stoneActive = false, stoneScore = 0, stoneHits = 0, stoneLives = 3, stoneInterval = null;
+
+        function startStone() {
+            if (stoneActive) return;
+            stoneActive = true;
+            stoneScore = 0;
+            stoneHits = 0;
+            stoneLives = 3;
+            updateStoneStats();
+            document.getElementById('stone-msg').textContent = '¡Haz clic en los objetivos rojos!';
+            spawnTarget();
+            stoneInterval = setInterval(spawnTarget, 1500);
+        }
+
+        function stopStone() {
+            stoneActive = false;
+            clearInterval(stoneInterval);
+            const area = document.getElementById('stone-area');
+            if (area) {
+                document.querySelectorAll('.target').forEach(t => t.remove());
+            }
+        }
+
+        function spawnTarget() {
+            if (!stoneActive) return;
+            const area = document.getElementById('stone-area');
+            if (!area) return;
+            
+            const target = document.createElement('div');
+            target.className = 'target';
+            target.textContent = '👤';
+            target.style.left = Math.random() * (area.clientWidth - 60) + 'px';
+            target.style.top = Math.random() * (area.clientHeight - 100) + 'px';
+            
+            const timeout = setTimeout(() => {
+                if (target.parentNode && !target.classList.contains('hit')) {
+                    target.remove();
+                    stoneLives--;
+                    updateStoneStats();
+                    if (stoneLives <= 0) {
+                        stopStone();
+                        document.getElementById('stone-msg').innerHTML = `💀 GAME OVER<br>Puntuación: ${stoneScore}`;
+                    }
+                }
+            }, 2000);
+            
+            target.dataset.timeout = timeout;
+            area.appendChild(target);
+        }
+
+        function throwStone(e) {
+            if (!stoneActive) return;
+            const area = document.getElementById('stone-area');
+            if (!area) return;
+            
+            const rect = area.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const stone = document.createElement('div');
+            stone.className = 'stone';
+            stone.style.left = (x - 15) + 'px';
+            stone.style.top = (y - 15) + 'px';
+            area.appendChild(stone);
+            setTimeout(() => stone.remove(), 500);
+            
+            document.querySelectorAll('.target:not(.hit)').forEach(t => {
+                const tr = t.getBoundingClientRect();
+                const tx = tr.left - rect.left + 30;
+                const ty = tr.top - rect.top + 30;
+                if (Math.sqrt(Math.pow(x-tx,2) + Math.pow(y-ty,2)) < 40) {
+                    t.classList.add('hit');
+                    clearTimeout(t.dataset.timeout);
+                    setTimeout(() => t.remove(), 500);
+                    stoneScore += 100;
+                    stoneHits++;
+                    updateStoneStats();
+                    document.getElementById('stone-msg').textContent = '💥 ¡IMPACTO! +100';
+                }
+            });
+        }
+
+        function updateStoneStats() {
+            document.getElementById('stone-score').textContent = stoneScore;
+            document.getElementById('stone-hits').textContent = stoneHits;
+            document.getElementById('stone-lives').textContent = '❤️'.repeat(stoneLives) + '🖤'.repeat(3-stoneLives);
+        }
+
+        // ==========================================
+        // JUEGO 3: SECUENCIA
+        // ==========================================
+        
+        let seq = [], playerSeq = [], seqLevel = 1, seqRecord = 0, seqDiff = 'easy', seqPlaying = false;
+
+        function setDiff(diff) {
+            seqDiff = diff;
+            ['easy', 'medium', 'hard'].forEach(d => {
+                const btn = document.getElementById(`btn-${d}`);
+                if (btn) btn.style.opacity = d === diff ? '1' : '0.5';
+            });
+            resetSequence();
+        }
+
+        function resetSequence() {
+            seq = [];
+            playerSeq = [];
+            seqLevel = 1;
+            seqPlaying = false;
+            document.getElementById('seq-level').textContent = '1';
+            document.getElementById('seq-record').textContent = seqRecord;
+            document.getElementById('seq-msg').textContent = 'Presiona Iniciar para comenzar';
+            document.querySelectorAll('.seq-btn').forEach(b => b.classList.remove('active', 'wrong', 'disabled'));
+        }
+
+        function startSequence() {
+            if (seqPlaying) return;
+            resetSequence();
+            seqPlaying = true;
+            nextSeqLevel();
+        }
+
+        function nextSeqLevel() {
+            playerSeq = [];
+            const numPos = seqDiff === 'easy' ? 4 : seqDiff === 'medium' ? 5 : 6;
+            seq.push(Math.floor(Math.random() * numPos));
+            document.getElementById('seq-msg').textContent = '👁️ OBSERVA...';
+            
+            document.querySelectorAll('.seq-btn').forEach(b => b.classList.add('disabled'));
+            
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i >= seq.length) {
+                    clearInterval(interval);
+                    document.getElementById('seq-msg').textContent = '👆 TU TURNO';
+                    document.querySelectorAll('.seq-btn').forEach(b => b.classList.remove('disabled'));
+                    return;
+                }
+                highlightSeq(seq[i]);
+                i++;
+            }, seqDiff === 'easy' ? 800 : seqDiff === 'medium' ? 600 : 400);
+        }
+
+        function highlightSeq(idx) {
+            const btn = document.querySelectorAll('.seq-btn')[idx];
+            if (btn) {
+                btn.classList.add('active');
+                setTimeout(() => btn.classList.remove('active'), 300);
+            }
+        }
+
+        function seqClick(idx) {
+            if (!seqPlaying || document.querySelector('.seq-btn.disabled')) return;
+            
+            const btn = document.querySelectorAll('.seq-btn')[idx];
+            btn.classList.add('active');
+            setTimeout(() => btn.classList.remove('active'), 200);
+            
+            playerSeq.push(idx);
+            
+            if (playerSeq[playerSeq.length - 1] !== seq[playerSeq.length - 1]) {
+                btn.classList.add('wrong');
+                seqPlaying = false;
+                document.getElementById('seq-msg').innerHTML = `❌ ERROR<br>Nivel alcanzado: ${seqLevel}`;
+                if (seqLevel > seqRecord) {
+                    seqRecord = seqLevel;
+                    document.getElementById('seq-record').textContent = seqRecord;
+                }
+                return;
+            }
+            
+            if (playerSeq.length === seq.length) {
+                seqLevel++;
+                document.getElementById('seq-level').textContent = seqLevel;
+                document.getElementById('seq-msg').textContent = '✅ ¡BIEN! Siguiente nivel...';
+                setTimeout(nextSeqLevel, 1000);
+            }
+        }
+
+        // ==========================================
+        // JUEGO 4: QUIZ
+        // ==========================================
+        
+        const quizQuestions = [
+            {
+                q: "¿En qué año nació Andrés Castro?",
+                options: ["1825", "1831", "1840", "1850"],
+                correct: 1,
+                info: "Andrés Castro nació en 1831 en la Villa de Managua."
+            },
+            {
+                q: "¿Qué fecha se conmemora la Batalla de San Jacinto?",
+                options: ["14 de septiembre", "15 de septiembre", "12 de octubre", "4 de julio"],
+                correct: 0,
+                info: "El 14 de septiembre de 1856 ocurrió la histórica batalla."
+            },
+            {
+                q: "¿Qué objeto usó Andrés Castro para derribar al filibustero?",
+                options: ["Una lanza", "Una piedra", "Su fusil", "Un cuchillo"],
+                correct: 1,
+                info: "Sin municiones, Castro tomó una piedra del suelo."
+            },
+            {
+                q: "¿Quién era el enemigo en la Batalla de San Jacinto?",
+                options: ["Inglaterra", "Estados Unidos (Filibusteros)", "España", "Honduras"],
+                correct: 1,
+                info: "Los filibusteros estadounidenses liderados por William Walker."
+            },
+            {
+                q: "¿Qué grado militar tenía Andrés Castro durante la batalla?",
+                options: ["Capitán", "Teniente", "Sargento Primero", "Coronel"],
+                correct: 2,
+                info: "Era Sargento Primero del ejército legitimista."
+            },
+            {
+                q: "¿En qué año fue declarado Héroe Nacional?",
+                options: ["1979", "1982", "1990", "1856"],
+                correct: 1,
+                info: "Fue declarado Héroe Nacional el 27 de octubre de 1982."
+            },
+            {
+                q: "¿Cómo murió Andrés Castro?",
+                options: ["En batalla", "De viejo", "Asesinado a machetazos", "Enfermedad"],
+                correct: 2,
+                info: "Fue asesinado traicioneramente a machetazos por la espalda en 1876."
+            },
+            {
+                q: "¿Qué hacía Castro antes de ser soldado?",
+                options: ["Médico", "Campesino y músico", "Maestro", "Comerciante"],
+                correct: 1,
+                info: "Era campesino y tocaba la guitarra."
+            },
+            {
+                q: "¿Dónde ocurrió la Batalla de San Jacinto?",
+                options: ["En Managua", "En la Hacienda San Jacinto", "En León", "En Granada"],
+                correct: 1,
+                info: "En la histórica Hacienda San Jacinto."
+            },
+            {
+                q: "¿Qué consecuencia tuvo Castro de la batalla?",
+                options: ["Quedó ciego", "Quedó lisiado de una pierna", "Perdió un brazo", "Ninguna"],
+                correct: 1,
+                info: "Resultó herido en una pierna, quedando lisiado de por vida."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let quizScore = 0;
+        let answered = false;
+
+        function initQuiz() {
+            currentQuestion = 0;
+            quizScore = 0;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+            
+            if (currentQuestion >= quizQuestions.length) {
+                showQuizResults();
+                return;
+            }
+            
+            const q = quizQuestions[currentQuestion];
+            answered = false;
+            
+            container.innerHTML = `
+                <div class="quiz-progress">
+                    <span>Pregunta ${currentQuestion + 1}/${quizQuestions.length}</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${(currentQuestion/quizQuestions.length)*100}%"></div>
+                    </div>
+                    <span>${quizScore} pts</span>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question-text">${q.q}</div>
+                    <div class="options-grid">
+                        ${q.options.map((opt, i) => `
+                            <button class="option-btn" onclick="selectAnswer(${i})">
+                                <span class="option-letter">${String.fromCharCode(65+i)}</span>
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="quiz-feedback" id="quiz-feedback"></div>
+                </div>
+                
+                <div class="quiz-controls">
+                    <button class="btn-primary" onclick="nextQuestion()" id="next-btn" style="opacity: 0.5;" disabled>Siguiente →</button>
+                </div>
+            `;
+        }
+
+        function selectAnswer(idx) {
+            if (answered) return;
+            answered = true;
+            
+            const q = quizQuestions[currentQuestion];
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            buttons[idx].classList.add('selected');
+            
+            setTimeout(() => {
+                if (idx === q.correct) {
+                    buttons[idx].classList.add('correct');
+                    buttons[idx].classList.remove('selected');
+                    quizScore += 10;
+                    document.getElementById('quiz-feedback').innerHTML = `✅ ¡CORRECTO!<br><small>${q.info}</small>`;
+                    document.getElementById('quiz-feedback').className = 'quiz-feedback correct show';
+                } else {
+                    buttons[idx].classList.add('wrong');
+                    buttons[idx].classList.remove('selected');
+                    buttons[q.correct].classList.add('correct');
+                    document.getElementById('quiz-feedback').innerHTML = `❌ INCORRECTO<br><small>${q.info}</small>`;
+                    document.getElementById('quiz-feedback').className = 'quiz-feedback wrong show';
+                }
+                
+                document.getElementById('next-btn').disabled = false;
+                document.getElementById('next-btn').style.opacity = '1';
+            }, 500);
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            showQuestion();
+        }
+
+        function showQuizResults() {
+            const container = document.getElementById('quiz-container');
+            const percentage = (quizScore / (quizQuestions.length * 10)) * 100;
+            let message = '', emoji = '';
+            
+            if (percentage === 100) { message = '¡EXPERTO EN HISTORIA!'; emoji = '🏆'; }
+            else if (percentage >= 80) { message = '¡MUY BIEN!'; emoji = '🎖️'; }
+            else if (percentage >= 60) { message = '¡BUEN TRABAJO!'; emoji = '👍'; }
+            else { message = 'SIGUE APRENDIENDO'; emoji = '📚'; }
+            
+            container.innerHTML = `
+                <div class="quiz-results">
+                    <div class="score-circle">
+                        <div class="score-number">${quizScore}</div>
+                        <div class="score-label">de ${quizQuestions.length * 10} puntos</div>
+                    </div>
+                    <div style="font-size: 4rem; margin: 1rem 0;">${emoji}</div>
+                    <h2 style="color: var(--secondary); margin-bottom: 1rem;">${message}</h2>
+                    <button class="btn-primary" onclick="initQuiz()" style="margin-top: 2rem;">🔄 Jugar de Nuevo</button>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // JUEGO 5: COLOREAR
+        // ==========================================
+        
+        let coloringCanvas, ctx, currentColor = '#000000', currentBrushSize = 20;
+        let isDrawing = false;
+        let currentDrawing = 'castro';
+
+        const drawings = {
+            castro: {
+                name: 'Andrés Castro',
+                draw: function(ctx) {
+                    // Head
+                    ctx.beginPath();
+                    ctx.arc(300, 150, 60, 0, Math.PI * 2);
+                    ctx.strokeStyle = '#333';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                    
+                    // Eyes
+                    ctx.beginPath();
+                    ctx.arc(280, 140, 8, 0, Math.PI * 2);
+                    ctx.arc(320, 140, 8, 0, Math.PI * 2);
+                    ctx.fillStyle = '#333';
+                    ctx.fill();
+                    
+                    // Nose
+                    ctx.beginPath();
+                    ctx.moveTo(300, 140);
+                    ctx.lineTo(290, 170);
+                    ctx.lineTo(310, 170);
+                    ctx.stroke();
+                    
+                    // Mouth
+                    ctx.beginPath();
+                    ctx.arc(300, 170, 20, 0.2, Math.PI - 0.2);
+                    ctx.stroke();
+                    
+                    // Body
+                    ctx.beginPath();
+                    ctx.moveTo(240, 210);
+                    ctx.lineTo(240, 400);
+                    ctx.lineTo(360, 400);
+                    ctx.lineTo(360, 210);
+                    ctx.closePath();
+                    ctx.stroke();
+                    
+                    // Arms
+                    ctx.beginPath();
+                    ctx.moveTo(240, 250);
+                    ctx.lineTo(180, 320);
+                    ctx.moveTo(360, 250);
+                    ctx.lineTo(420, 320);
+                    ctx.stroke();
+                    
+                    // Hand with stone
+                    ctx.beginPath();
+                    ctx.arc(420, 320, 25, 0, Math.PI * 2);
+                    ctx.stroke();
+                    
+                    // Stone
+                    ctx.beginPath();
+                    ctx.moveTo(410, 310);
+                    ctx.lineTo(430, 315);
+                    ctx.lineTo(425, 335);
+                    ctx.lineTo(405, 330);
+                    ctx.closePath();
+                    ctx.stroke();
+                    
+                    // Legs
+                    ctx.beginPath();
+                    ctx.moveTo(260, 400);
+                    ctx.lineTo(260, 480);
+                    ctx.moveTo(340, 400);
+                    ctx.lineTo(340, 480);
+                    ctx.stroke();
+                    
+                    // Feet
+                    ctx.beginPath();
+                    ctx.moveTo(240, 480);
+                    ctx.lineTo(280, 480);
+                    ctx.moveTo(320, 480);
+                    ctx.lineTo(360, 480);
+                    ctx.stroke();
+                    
+                    // Hat
+                    ctx.beginPath();
+                    ctx.ellipse(300, 100, 80, 20, 0, 0, Math.PI * 2);
+                    ctx.moveTo(250, 100);
+                    ctx.lineTo(260, 50);
+                    ctx.lineTo(340, 50);
+                    ctx.lineTo(350, 100);
+                    ctx.stroke();
+                    
+                    // Text
+                    ctx.font = 'bold 24px Georgia';
+                    ctx.fillStyle = '#333';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Andrés Castro', 300, 520);
+                    ctx.font = '16px Georgia';
+                    ctx.fillText('Héroe Nacional de Nicaragua', 300, 545);
+                }
+            },
+            battle: {
+                name: 'La Batalla',
+                draw: function(ctx) {
+                    // Ground
+                    ctx.beginPath();
+                    ctx.moveTo(0, 400);
+                    ctx.lineTo(600, 400);
+                    ctx.stroke();
+                    
+                    // Hacienda
+                    ctx.beginPath();
+                    ctx.moveTo(400, 250);
+                    ctx.lineTo(400, 400);
+                    ctx.lineTo(550, 400);
+                    ctx.lineTo(550, 250);
+                    ctx.lineTo(475, 180);
+                    ctx.closePath();
+                    ctx.stroke();
+                    
+                    // Door
+                    ctx.beginPath();
+                    ctx.moveTo(460, 400);
+                    ctx.lineTo(460, 320);
+                    ctx.lineTo(490, 320);
+                    ctx.lineTo(490, 400);
+                    ctx.stroke();
+                    
+                    // Tree
+                    ctx.beginPath();
+                    ctx.moveTo(100, 400);
+                    ctx.lineTo(100, 250);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(100, 220, 40, 0, Math.PI * 2);
+                    ctx.stroke();
+                    
+                    // Castro
+                    ctx.beginPath();
+                    ctx.arc(200, 300, 30, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(200, 330);
+                    ctx.lineTo(200, 400);
+                    ctx.stroke();
+                    
+                    // Arm throwing
+                    ctx.beginPath();
+                    ctx.moveTo(200, 350);
+                    ctx.lineTo(280, 320);
+                    ctx.stroke();
+                    
+                    // Stone in air
+                    ctx.beginPath();
+                    ctx.arc(300, 300, 15, 0, Math.PI * 2);
+                    ctx.stroke();
+                    
+                    // Enemy
+                    ctx.beginPath();
+                    ctx.arc(450, 350, 30, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(450, 380);
+                    ctx.lineTo(450, 450);
+                    ctx.stroke();
+                    
+                    // Sun
+                    ctx.beginPath();
+                    ctx.arc(500, 80, 40, 0, Math.PI * 2);
+                    ctx.stroke();
+                    
+                    // Text
+                    ctx.font = 'bold 20px Georgia';
+                    ctx.fillStyle = '#333';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Batalla de San Jacinto', 300, 480);
+                    ctx.font = '14px Georgia';
+                    ctx.fillText('14 de septiembre de 1856', 300, 505);
+                }
+            },
+            hacienda: {
+                name: 'Hacienda San Jacinto',
+                draw: function(ctx) {
+                    // Main building
+                    ctx.beginPath();
+                    ctx.moveTo(150, 300);
+                    ctx.lineTo(150, 450);
+                    ctx.lineTo(450, 450);
+                    ctx.lineTo(450, 300);
+                    ctx.lineTo(300, 200);
+                    ctx.lineTo(150, 300);
+                    ctx.stroke();
+                    
+                    // Roof tiles
+                    for (let i = 0; i < 5; i++) {
+                        ctx.beginPath();
+                        ctx.moveTo(150 + i * 60, 300 - i * 20);
+                        ctx.lineTo(300, 200 + i * 25);
+                        ctx.stroke();
+                    }
+                    
+                    // Door
+                    ctx.beginPath();
+                    ctx.moveTo(270, 450);
+                    ctx.lineTo(270, 380);
+                    ctx.lineTo(330, 380);
+                    ctx.lineTo(330, 450);
+                    ctx.stroke();
+                    
+                    // Windows
+                    ctx.beginPath();
+                    ctx.rect(180, 350, 50, 50);
+                    ctx.rect(370, 350, 50, 50);
+                    ctx.stroke();
+                    
+                    // Columns
+                    ctx.beginPath();
+                    ctx.moveTo(150, 300);
+                    ctx.lineTo(150, 450);
+                    ctx.moveTo(450, 300);
+                    ctx.lineTo(450, 450);
+                    ctx.stroke();
+                    
+                    // Porch
+                    ctx.beginPath();
+                    ctx.moveTo(120, 450);
+                    ctx.lineTo(480, 450);
+                    ctx.lineTo(480, 480);
+                    ctx.lineTo(120, 480);
+                    ctx.closePath();
+                    ctx.stroke();
+                    
+                    // Trees
+                    ctx.beginPath();
+                    ctx.moveTo(80, 480);
+                    ctx.lineTo(80, 350);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(80, 320, 40, 0, Math.PI * 2);
+                    ctx.stroke();
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(520, 480);
+                    ctx.lineTo(520, 350);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(520, 320, 40, 0, Math.PI * 2);
+                    ctx.stroke();
+                    
+                    // Text
+                    ctx.font = 'bold 20px Georgia';
+                    ctx.fillStyle = '#333';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Hacienda San Jacinto', 300, 520);
+                }
+            },
+            flag: {
+                name: 'Bandera de Nicaragua',
+                draw: function(ctx) {
+                    // Flag pole
+                    ctx.beginPath();
+                    ctx.moveTo(100, 100);
+                    ctx.lineTo(100, 450);
+                    ctx.lineWidth = 8;
+                    ctx.stroke();
+                    
+                    // Flag
+                    const flagW = 350;
+                    const flagH = 200;
+                    const flagX = 100;
+                    const flagY = 100;
+                    
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.rect(flagX, flagY, flagW, flagH);
+                    ctx.stroke();
+                    
+                    // Stripes
+                    ctx.beginPath();
+                    ctx.moveTo(flagX, flagY + flagH/3);
+                    ctx.lineTo(flagX + flagW, flagY + flagH/3);
+                    ctx.moveTo(flagX, flagY + 2*flagH/3);
+                    ctx.lineTo(flagX + flagW, flagY + 2*flagH/3);
+                    ctx.stroke();
+                    
+                    // Triangle
+                    ctx.beginPath();
+                    ctx.moveTo(flagX, flagY);
+                    ctx.lineTo(flagX + 120, flagY + flagH/2);
+                    ctx.lineTo(flagX, flagY + flagH);
+                    ctx.closePath();
+                    ctx.stroke();
+                    
+                    // Labels
+                    ctx.font = 'bold 16px Georgia';
+                    ctx.fillStyle = '#666';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Azul', flagX + flagW/2, flagY + flagH/6 + 5);
+                    ctx.fillText('Blanco', flagX + flagW/2, flagY + flagH/2 + 5);
+                    ctx.fillText('Azul', flagX + flagW/2, flagY + 5*flagH/6 + 5);
+                    
+                    // Title
+                    ctx.font = 'bold 24px Georgia';
+                    ctx.fillStyle = '#333';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Bandera de Nicaragua', 300, 380);
+                }
+            }
+        };
+
+        function initColoring() {
+            coloringCanvas = document.getElementById('coloring-canvas');
+            if (!coloringCanvas) return;
+            
+            ctx = coloringCanvas.getContext('2d');
+            coloringCanvas.width = 600;
+            coloringCanvas.height = 550;
+            
+            loadDrawing('castro');
+            
+            coloringCanvas.addEventListener('mousedown', startDrawing);
+            coloringCanvas.addEventListener('mousemove', draw);
+            coloringCanvas.addEventListener('mouseup', stopDrawing);
+            coloringCanvas.addEventListener('mouseout', stopDrawing);
+            
+            coloringCanvas.addEventListener('touchstart', handleTouch);
+            coloringCanvas.addEventListener('touchmove', handleTouch);
+            coloringCanvas.addEventListener('touchend', stopDrawing);
+        }
+
+        function handleTouch(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const rect = coloringCanvas.getBoundingClientRect();
+            const x = touch.clientX - rect.left;
+            const y = touch.clientY - rect.top;
+            
+            if (e.type === 'touchstart') {
+                isDrawing = true;
+                floodFill(Math.floor(x), Math.floor(y), currentColor);
+            }
+        }
+
+        function loadDrawing(name) {
+            currentDrawing = name;
+            
+            document.querySelectorAll('.drawing-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === drawings[name].name) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, coloringCanvas.width, coloringCanvas.height);
+            
+            drawings[name].draw(ctx);
+        }
+
+        function selectColor(color) {
+            currentColor = color;
+            document.querySelectorAll('.color-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function updateBrushSize(size) {
+            currentBrushSize = parseInt(size);
+            document.getElementById('brushSizeDisplay').textContent = size + 'px';
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const rect = coloringCanvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            floodFill(Math.floor(x), Math.floor(y), currentColor);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const rect = coloringCanvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            ctx.beginPath();
+            ctx.arc(x, y, currentBrushSize/2, 0, Math.PI * 2);
+            ctx.fillStyle = currentColor;
+            ctx.fill();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        function floodFill(startX, startY, fillColor) {
+            const imageData = ctx.getImageData(0, 0, coloringCanvas.width, coloringCanvas.height);
+            const data = imageData.data;
+            const width = coloringCanvas.width;
+            const height = coloringCanvas.height;
+            
+            const startPos = (startY * width + startX) * 4;
+            const startR = data[startPos];
+            const startG = data[startPos + 1];
+            const startB = data[startPos + 2];
+            const startA = data[startPos + 3];
+            
+            const fillRgb = hexToRgb(fillColor);
+            
+            if (startR === fillRgb.r && startG === fillRgb.g && startB === fillRgb.b) return;
+            
+            const stack = [[startX, startY]];
+            const visited = new Set();
+            
+            while (stack.length > 0) {
+                const [x, y] = stack.pop();
+                const pos = (y * width + x) * 4;
+                
+                if (x < 0 || x >= width || y < 0 || y >= height) continue;
+                if (visited.has(`${x},${y}`)) continue;
+                
+                const r = data[pos];
+                const g = data[pos + 1];
+                const b = data[pos + 2];
+                const a = data[pos + 3];
+                
+                const tolerance = 30;
+                if (Math.abs(r - startR) > tolerance || 
+                    Math.abs(g - startG) > tolerance || 
+                    Math.abs(b - startB) > tolerance ||
+                    Math.abs(a - startA) > tolerance) continue;
+                
+                visited.add(`${x},${y}`);
+                
+                data[pos] = fillRgb.r;
+                data[pos + 1] = fillRgb.g;
+                data[pos + 2] = fillRgb.b;
+                data[pos + 3] = 255;
+                
+                stack.push([x + 1, y]);
+                stack.push([x - 1, y]);
+                stack.push([x, y + 1]);
+                stack.push([x, y - 1]);
+            }
+            
+            ctx.putImageData(imageData, 0, 0);
+        }
+
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : { r: 0, g: 0, b: 0 };
+        }
+
+        function clearCanvas() {
+            if (confirm('¿Estás seguro de que quieres borrar tu dibujo?')) {
+                loadDrawing(currentDrawing);
+            }
+        }
+
+        function downloadDrawing() {
+            const link = document.createElement('a');
+            link.download = `Andres_Castro_${currentDrawing}_${new Date().getTime()}.png`;
+            link.href = coloringCanvas.toDataURL();
+            link.click();
+        }
+
+        // ==========================================
+        // INICIALIZACIÓN
+        // ==========================================
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && currentView !== 'menu') {
+                goBack();
+            }
+        });
+
+        // Inicializar botones de navegación
+        updateNavButtons();
+        
+        console.log('App inicializada correctamente');
+    </script>
+</body>
+</html>
